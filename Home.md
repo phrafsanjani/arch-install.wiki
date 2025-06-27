@@ -1,4 +1,4 @@
-# 🐧 Arch Linux Installation Wiki
+# Arch Linux Installation Wiki
 **Welcome to the arch-installer wiki!**
 
 This documentation provides a comprehensive guide for:
