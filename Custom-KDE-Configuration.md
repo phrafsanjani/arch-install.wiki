@@ -6,9 +6,11 @@ Go to Display Configuration and change Scale to something else (like 125%)
 
 Go to Advanced Power Settings:
 
-Low level: 25%
+Low level: 20%
 
-Stop charging at: 85%
+Critical level: 10%
+
+Stop charging at: 80%
 
 Start charging once below: 30%
 
