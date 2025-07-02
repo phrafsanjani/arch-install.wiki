@@ -26,4 +26,4 @@ source: https://superuser.com/questions/1091199/vlc-not-working-well-black-scree
 
 # Blinking Screen
 
-GO to Display Configuration in KDE and set Adaptive sync to Never.
+Go to Display Configuration in KDE and set Adaptive sync to Never.
