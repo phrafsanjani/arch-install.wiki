@@ -16,10 +16,14 @@ $ sudo pacman -S sof-firmware
 
 # Brave
 
-go to brave://flags/#ozone-platform-hint and choose wayland
+Go to brave://flags/#ozone-platform-hint and choose wayland
 
 # Fixing VLC Black Screen
 
-change the output module to OpenGL, you need to select "all" in options to see the advanced options, and this one is at: preferences->video->output module
+Change the output module to OpenGL, you need to select "all" in options to see the advanced options, and this one is at: preferences->video->output module
 
 source: https://superuser.com/questions/1091199/vlc-not-working-well-black-screen-with-sound-for-videos-while-other-playe
+
+# Blinking Screen
+
+GO to Display Configuration in KDE and set Adaptive sync to Never.
