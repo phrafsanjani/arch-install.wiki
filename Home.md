@@ -385,6 +385,8 @@ Configuring GRUB bootloader:
 # pacman -S grub efibootmgr
 # grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
 ```
+Note that if you have mounted the ESP on a location other than `\boot`, you should specify that location as the `efi-directory`.
+
 Obtain the UUID of the partition that the system was installed on. You can see this with the `blkid` command. It should look something like `5f5b0b02-318c-4980-bcb5-793d44fe4387`, which is followed by `/dev/<partition2>: UUID=`.
 Edit `/etc/default/grub` and at the line beginning with `GRUB_CMDLINE_LINUX_DEFAULT`, insert at the end with a space after `quiet`. Replace the UUID with the one on your system partition:
 ```
