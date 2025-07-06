@@ -94,8 +94,6 @@ Our BTRFS snapshots will not backup `/boot` as it is on a different partition. I
 ```
 $ yay -S pacman-boot-backup-hook
 ```
-/pacman.d/hooks/95-bootbackup_post.hook
-```
 
 # Installing Pacman Cache Cleaner
 
