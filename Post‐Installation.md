@@ -101,9 +101,3 @@ $ yay -S pacman-boot-backup-hook
 $ sudo pacman -S pacman-contrib
 $ sudo systemctl enable paccache.timer
 ```
-
-# Installing Fonts
-
-```
-$ sudo pacman -S noto-fonts noto-fonts-emoji noto-fonts-cjk
-```
