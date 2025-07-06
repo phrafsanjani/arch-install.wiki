@@ -90,49 +90,11 @@ $ sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/
 $ cd .. && rm -rf yay
 ```
 # Backing Up `/boot`
-We need `rsync`:
+Our BTRFS snapshots will not backup `/boot` as it is on a different partition. If an update to a newer kernel version causes instability, we will want to restore the older kernel image. [The AUR `pacman-boot-backup-hook` package](https://aur.archlinux.org/packages/pacman-boot-backup-hook) installs pacman hooks that create backups of the `/boot` directory before and after upgrades of the `systemd` package or when `mkinitcpio` is triggered. By default, backups are stored in `/.bootbackup/pre` and `/.bootbackup/post`, but the location can be customized via `/etc/pacman-boot-backup.conf`.
 ```
-$ yay -S rsync
+$ yay -S pacman-boot-backup-hook
 ```
-Our BTRFS snapshots will not backup `/boot` as it is on a different partition. If an update to a newer kernel version causes instability, we will want to restore the older kernel image. Create the folder `/etc/pacman.d/hooks` and in it, create a first hook which will sync `/boot` before a kernel update.
-```
-$ sudo mkdir /etc/pacman.d/hooks
-$ sudo nvim /etc/pacman.d/hooks/55-bootbackup_pre.hook
-```
-and add:
-```
-[Trigger]
-Operation = Upgrade
-Operation = Install
-Operation = Remove
-Type = Path
-Target = usr/lib/modules/*/vmlinuz
-
-[Action]
-Depends = rsync
-Description = Backing up pre /boot...
-When = PreTransaction
-Exec = /usr/bin/bash -c 'rsync -a --mkpath --delete /boot/ "/.bootbackup/$(date +%Y_%m_%d_%H.%M.%S)_pre"/'
-```
-Duplicate this hook and name it `95-bootbackup_post.hook`, this time to copy the new kernel after updating.
-```
-$ sudo cp /etc/pacman.d/hooks/55-bootbackup_pre.hook /etc/pacman.d/hooks/95-bootbackup_post.hook
-$ sudo nvim /etc/pacman.d/hooks/95-bootbackup_post.hook
-````
-And add the following content to it:
-```
-[Trigger]
-Operation = Upgrade
-Operation = Install
-Operation = Remove
-Type = Path
-Target = usr/lib/modules/*/vmlinuz
-
-[Action]
-Depends = rsync
-Description = Backing up post /boot...
-When = PostTransaction
-Exec = /usr/bin/bash -c 'rsync -a --mkpath --delete /boot/ "/.bootbackup/$(date +%Y_%m_%d_%H.%M.%S)_post"/'
+/pacman.d/hooks/95-bootbackup_post.hook
 ```
 
 # Installing Pacman Cache Cleaner
