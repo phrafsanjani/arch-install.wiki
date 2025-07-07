@@ -26,3 +26,14 @@ Set Name in Users settings
 # Fonts
 
 Change fixed width font to Maple Mono 11pt
+
+# Disable Bluetooth on Startup
+
+Edit the `/etc/bluetooth/main.conf` file as root:
+```
+sudo nvim /etc/bluetooth/main.conf
+```
+
+Find `#AutoEnable=true`, uncomment it and change it to `false`.
+
+Then reboot.
