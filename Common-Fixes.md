@@ -27,3 +27,14 @@ source: https://superuser.com/questions/1091199/vlc-not-working-well-black-scree
 # Blinking Screen
 
 Go to Display Configuration in KDE and set Adaptive sync to Never.
+
+# [Disable Bluetooth on Startup](https://wiki.archlinux.org/title/Bluetooth#Default_adapter_power_state)
+
+Edit the `/etc/bluetooth/main.conf` file as root:
+```
+$ sudo nvim /etc/bluetooth/main.conf
+```
+
+Find `#AutoEnable=true`, uncomment it and change it to `false`.
+
+Then reboot.
