@@ -27,11 +27,11 @@ Set Name in Users settings
 
 Change fixed width font to Maple Mono 11pt
 
-# Disable Bluetooth on Startup
+# [Disable Bluetooth on Startup](https://wiki.archlinux.org/title/Bluetooth#Default_adapter_power_state)
 
 Edit the `/etc/bluetooth/main.conf` file as root:
 ```
-sudo nvim /etc/bluetooth/main.conf
+$ sudo nvim /etc/bluetooth/main.conf
 ```
 
 Find `#AutoEnable=true`, uncomment it and change it to `false`.
