@@ -11,3 +11,5 @@ Then go to KDE Plasma Firewall settings and make sure it is enabled and that the
 # SSH Hardening
 
 [Force public key authentication](https://wiki.archlinux.org/title/OpenSSH#Force_public_key_authentication)
+
+[Deny root login](https://wiki.archlinux.org/title/OpenSSH#Deny)
