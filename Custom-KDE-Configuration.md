@@ -17,7 +17,7 @@ Critical level: 10%
 
 Stop charging at: 80%
 
-Start charging once below: 70%
+Start charging once below: 75%
 
 # User Settings
 
