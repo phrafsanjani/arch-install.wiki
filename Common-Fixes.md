@@ -31,10 +31,18 @@ Go to Display Configuration in KDE and set Adaptive sync to Never.
 # [Disable Bluetooth on Startup](https://wiki.archlinux.org/title/Bluetooth#Default_adapter_power_state)
 
 Edit the `/etc/bluetooth/main.conf` file as root:
-```
+```bash
 $ sudo nvim /etc/bluetooth/main.conf
 ```
 
 Find `#AutoEnable=true`, uncomment it and change it to `false`.
 
 Then reboot.
+
+# KDE Connect No Device Found Issue
+
+After configuring `firewalld` (or any other firewall), this issue may occur. For `firewalld`, do the following:
+```bash
+$ sudo firewall-cmd --permanent --zone=public --add-service=kdeconnect
+$ sudo firewall-cmd --reload
+```
