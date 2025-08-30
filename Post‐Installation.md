@@ -99,5 +99,5 @@ $ yay -S pacman-boot-backup-hook
 
 ```
 $ sudo pacman -S pacman-contrib
-$ sudo systemctl enable paccache.timer
+$ sudo systemctl enable --now paccache.timer
 ```
